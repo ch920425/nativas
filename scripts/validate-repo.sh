@@ -6,7 +6,6 @@ cd "$root"
 
 required=(
   AGENTS.md
-  CLAUDE.md
   PRD.md
   README.txt
   TECH_SPEC.md
@@ -36,11 +35,6 @@ for path in "${required[@]}"; do
     exit 1
   fi
 done
-
-if [[ "$(cat CLAUDE.md)" != "@AGENTS.md" ]]; then
-  echo "FAIL CLAUDE.md must contain only @AGENTS.md" >&2
-  exit 1
-fi
 
 if [[ ! -L .claude/skills ]] || [[ "$(readlink .claude/skills)" != "../.codex/skills" ]]; then
   echo "FAIL .claude/skills must be a thin bridge to ../.codex/skills" >&2
